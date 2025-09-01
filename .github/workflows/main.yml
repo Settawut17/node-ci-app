@@ -11,7 +11,7 @@ on :
 
 jobs : 
   build : 
-    runs-on : ubuntu-lastest                                    # all job must have runon
+    runs-on : ubuntu-latest                                   # all job must have runon
     steps : 
       - name : Check repository 
         uses : actions/checkout@v4                             #uses -> action, run -> command
