@@ -1,0 +1,30 @@
+name : node.js CI 
+
+on : 
+  push :                                                     # tricker 
+    branches :
+      - main
+  pull_request :
+    branches :                                                # type list
+      - main
+
+
+jobs : 
+  build : 
+    runs-on : ubuntu-lastest                                    # all job must have runon
+    steps : 
+      - name : Check repository 
+        uses : actions/checkout@v4                             #uses -> action, run -> command
+        
+      - name : Setup NodeJs
+        uses : actions/setup-node@v4
+        with :
+          node-version : '18'
+        
+      - name : Install dependencies
+        run : npm i 
+        
+      - name : Run test
+        run : npm test
+        
+      
